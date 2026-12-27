@@ -1,0 +1,11 @@
+{{ $parts := slice }}
+{{ range slice "js/theme.js" "js/copy.js" "js/search.js" "js/toc.js" }}
+  {{ with resources.Get . }}{{ $parts = $parts | append . }}{{ end }}
+{{ end }}
+{{ $js := $parts | resources.Concat "js/site.js" | resources.Minify | resources.Fingerprint }}
+<script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
+{{ if .Store.Get "hasMermaid" }}
+{{ $m := resources.Get "js/diagrams.js" | resources.Minify | resources.Fingerprint }}
+<script src="{{ "js/mermaid.min.js" | relURL }}" defer></script>
+<script src="{{ $m.RelPermalink }}" integrity="{{ $m.Data.Integrity }}" defer></script>
+{{ end }}

@@ -1,0 +1,22 @@
+{{- /* The picture for a page. Context: dict page, size (small, or empty for large).
+       Uses the page's image setting if it has one (the name of a dotted picture, or a photo),
+       then the dotted picture with the same name as the page's file, then the default. */ -}}
+{{- $img := .page.Params.image | default "" -}}
+{{- $own := "" -}}{{- with .page.File }}{{ $own = .ContentBaseName }}{{ end -}}
+{{- $name := "default" -}}
+{{- if and $own (resources.Get (printf "art/%s.txt" $own)) }}{{ $name = $own }}{{ end -}}
+{{- $photo := "" -}}
+{{- if $img -}}
+  {{- if resources.Get (printf "art/%s.txt" $img) }}{{ $name = $img -}}
+  {{- else if strings.Contains $img "." }}{{ $photo = $img -}}
+  {{- else }}{{ warnf "%s: there is no picture called %q in assets/art" .page.Path $img }}{{ end -}}
+{{- end -}}
+{{- if $photo -}}
+  {{- $alt := .page.Params.image_alt | default "" -}}
+  {{- with resources.Get (strings.TrimPrefix "/" $photo) -}}
+    {{- if ne .MediaType.SubType "svg" -}}
+      {{- $s := .Fill "640x400 webp q82" }}{{ $l := .Fill "1280x800 webp q82" -}}
+      <img src="{{ $s.RelPermalink }}" srcset="{{ $s.RelPermalink }} 640w, {{ $l.RelPermalink }} 1280w" sizes="{{ if eq $.size "small" }}9rem{{ else }}(min-width: 52rem) 32rem, 100vw{{ end }}" width="640" height="400" alt="{{ $alt }}">
+    {{- else -}}<img src="{{ .RelPermalink }}" width="640" height="400" alt="{{ $alt }}">{{- end -}}
+  {{- else -}}<img src="{{ $photo | relURL }}" width="640" height="400" alt="{{ $alt }}">{{- end -}}
+{{- else -}}{{ partialCached "art.html" $name $name }}{{- end -}}

@@ -1,0 +1,50 @@
+{{ define "main" }}
+{{- /* Everything here comes from content/_index.md. Body: the text before the first h2 is the intro,
+       then each h2 becomes a section. Front matter: production, featured. */ -}}
+{{ $parts := split (string .Content) "<h2" }}
+<section class="hero">
+  <div>
+    <div class="name">
+      {{ with .Params.image }}<div class="portrait">{{ partial "avatar.html" (dict "src" . "alt" ($.Params.image_alt | default site.Title) "size" 128 "class" "portrait-img") }}</div>{{ end }}
+      <h1>{{ site.Title }}</h1>
+    </div>
+    <div class="hero-copy">{{ index $parts 0 | safeHTML }}</div>
+  </div>
+  {{ partial "dot-agent.html" . }}
+</section>
+
+{{ $work := where site.RegularPages "Section" "projects" }}
+{{ $right := slice }}
+{{ range .Params.featured }}{{ with site.GetPage (printf "/projects/%s" .) }}{{ $right = $right | append . }}{{ end }}{{ end }}
+{{ if not $right }}{{ $right = first 3 $work.ByWeight }}{{ end }}
+<section class="block">
+  <div class="block-head"><h2>Featured work</h2><a href="{{ "projects/" | relLangURL }}">All work {{ partial "icon.html" "go" }}</a></div>
+  <div class="split">
+    {{ with .Params.production }}
+    <div class="lead">
+      {{ with .image }}<a class="pic" href="{{ $.Params.production.url | relURL }}" tabindex="-1" aria-hidden="true">{{ partialCached "art.html" . . }}</a>{{ end }}
+      <p class="label">In production</p>
+      <h3><a href="{{ .url | relURL }}">{{ .title }}</a></h3>
+      {{ with .text }}<p>{{ . }}</p>{{ end }}
+      {{ with .points }}<ul>{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
+      <p><a href="{{ .url | relURL }}">{{ .link | default "Read more" }} {{ partial "icon.html" "go" }}</a></p>
+    </div>
+    {{ end }}
+    <div>
+      <p class="label">Research and projects</p>
+      <ul class="rows">{{ range $right }}{{ partial "row.html" . }}{{ end }}</ul>
+    </div>
+  </div>
+</section>
+
+{{ with (where site.RegularPages "Section" "blog").ByDate.Reverse }}
+<section class="block">
+  <div class="block-head"><h2>Recent writing</h2><a href="{{ "blog/" | relLangURL }}">All posts</a></div>
+  <ul class="cards">{{ range first 4 . }}{{ partial "card.html" . }}{{ end }}</ul>
+</section>
+{{ end }}
+
+{{ range after 1 $parts }}
+<section class="block focus">{{ printf "<h2%s" . | safeHTML }}</section>
+{{ end }}
+{{ end }}

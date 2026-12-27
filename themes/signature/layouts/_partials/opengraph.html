@@ -1,0 +1,39 @@
+{{- $title := .Params.og_title | default (cond .IsHome site.Params.og_title (printf "%s · %s" .Title site.Title)) -}}
+{{- $desc := .Description | default site.Params.description -}}
+{{- $img := .Params.og_image | default "brand/og.png" -}}
+{{- $imgURL := $img | absURL -}}
+{{- $imgAlt := site.Params.og_image_alt -}}
+{{- $imgType := "image/png" -}}
+{{- if or (strings.HasSuffix $img ".jpg") (strings.HasSuffix $img ".jpeg") -}}
+  {{- $imgType = "image/jpeg" -}}
+{{- else if strings.HasSuffix $img ".webp" -}}
+  {{- $imgType = "image/webp" -}}
+{{- end -}}
+{{- /* A page's own share image: assets/share/<file name>.png, or its photo */ -}}
+{{- if and .IsPage .Section (not .Params.og_image) -}}
+  {{- $photo := .Params.image | default "" -}}
+  {{- if strings.Contains $photo "." -}}
+    {{- with resources.Get (strings.TrimPrefix "/" $photo) }}{{ if ne .MediaType.SubType "svg" }}{{ $imgURL = (.Fill "1200x630 jpg q85").Permalink }}{{ $imgType = "image/jpeg" }}{{ $imgAlt = $.Title }}{{ end }}{{ end -}}
+  {{- else -}}
+    {{- with .File }}{{ with resources.Get (printf "share/%s.png" .ContentBaseName) }}{{ $imgURL = .Permalink }}{{ $imgType = "image/png" }}{{ $imgAlt = $.Title }}{{ end }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+<meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $desc }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:locale" content="{{ site.Language.Locale | default "en_US" }}">
+<meta property="og:image" content="{{ $imgURL }}">
+<meta property="og:image:secure_url" content="{{ $imgURL }}">
+<meta property="og:image:type" content="{{ $imgType }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{ $imgAlt }}">
+{{- if and .IsPage (not .Date.IsZero) }}
+<meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
+{{- end }}
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ $title }}">
+<meta name="twitter:description" content="{{ $desc }}">
+<meta name="twitter:image" content="{{ $imgURL }}">

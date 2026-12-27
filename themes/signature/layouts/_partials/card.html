@@ -1,0 +1,7 @@
+{{- /* One entry with its picture above it. Context: a page */ -}}
+<li>
+  <a class="pic" href="{{ .RelPermalink }}" tabindex="-1" aria-hidden="true">{{ partial "picture.html" (dict "page" .) }}</a>
+  {{ partial "meta.html" . }}
+  <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+  <p>{{ with .Description }}{{ . }}{{ else }}{{ .Summary | plainify }}{{ end }}</p>
+</li>

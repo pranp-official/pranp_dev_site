@@ -1,0 +1,8 @@
+{{ define "main" }}
+<header class="page-header">
+  <p class="meta">{{ .Data.Singular | humanize }}</p>
+  <h1>{{ partial "tag-name.html" .Data.Term }}</h1>
+  {{ with .Content }}<div class="lede">{{ . }}</div>{{ end }}
+</header>
+<ul class="cards">{{ range .Pages }}{{ partial "card.html" . }}{{ end }}</ul>
+{{ end }}

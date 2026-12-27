@@ -1,0 +1,31 @@
+{{ define "main" }}
+{{ $avatar := eq (.Params.image_style | default "") "avatar" }}
+{{ $inSection := ne .Section "" }}
+<article class="post">
+  <header class="post-header {{ if $avatar }}with-avatar{{ else if $inSection }}has-pic{{ end }}">
+    {{ if and $avatar .Params.image }}
+      <div class="portrait">{{ partial "avatar.html" (dict "src" .Params.image "alt" (.Params.image_alt | default .Title) "size" 200 "class" "portrait-img") }}</div>
+    {{ end }}
+    <div>
+      {{ if not .Date.IsZero }}{{ partial "meta.html" . }}{{ end }}
+      <h1>{{ .Title }}</h1>
+      {{ with .Description }}<p class="lede">{{ . }}</p>{{ end }}
+      {{ if and .Params.image (not $avatar) (not $inSection) }}
+        <figure class="feature"><img src="{{ .Params.image | relURL }}" alt="{{ .Params.image_alt | default .Title }}">{{ with .Params.image_caption }}<figcaption>{{ . }}</figcaption>{{ end }}</figure>
+      {{ end }}
+      {{ if $inSection }}{{ partial "byline.html" . }}{{ end }}
+    </div>
+    {{ if and $inSection (not $avatar) }}<div class="pic">{{ partial "picture.html" (dict "page" .) }}</div>{{ end }}
+    {{ if $inSection }}{{ partial "tags.html" . }}{{ end }}
+  </header>
+  {{ if and $inSection (ne .Params.share false) }}{{ partial "share-rail.html" . }}{{ end }}
+  {{ partial "toc.html" . }}
+  <div class="prose">{{ .Content }}</div>
+  {{ if $inSection }}
+  <footer class="post-footer">
+    {{ if .Params.author_box }}{{ partial "author-box.html" . }}{{ end }}
+    {{ with .CurrentSection }}<p><a href="{{ .RelPermalink }}">Back to {{ if eq .Section "blog" }}all posts{{ else if eq .Section "notes" }}all notes{{ else }}{{ .Title }}{{ end }}</a></p>{{ end }}
+  </footer>
+  {{ end }}
+</article>
+{{ end }}
