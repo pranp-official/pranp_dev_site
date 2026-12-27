@@ -1,0 +1,10 @@
+{{- /* One quiet line of facts: venue and citations, or date and reading time, or topics. Context: a page */ -}}
+{{- $m := slice -}}
+{{- if eq .Section "projects" -}}
+  {{- with .Params.venue }}{{ $m = $m | append . }}{{ end -}}
+  {{- with .Params.citations }}{{ $m = $m | append (printf "%v citations" .) }}{{ end -}}
+  {{- if not $m }}{{ range first 2 .Params.tags }}{{ $m = $m | append (partial "tag-name.html" .) }}{{ end }}{{ end -}}
+{{- else if not .Date.IsZero -}}
+  {{- $m = $m | append (.Date.Format "Jan 2, 2006") (printf "%d min read" .ReadingTime) -}}
+{{- end -}}
+{{- with $m }}<p class="meta">{{ delimit . ", " }}</p>{{ end -}}

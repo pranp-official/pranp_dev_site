@@ -1,0 +1,7 @@
+{{ define "main" }}
+<header class="page-header">
+  <h1>{{ .Title }}</h1>
+  {{ with .Content }}<div class="lede">{{ . }}</div>{{ end }}
+</header>
+{{ with .Pages }}<ul class="cards">{{ range . }}{{ partial "card.html" . }}{{ end }}</ul>{{ else }}{{ partial "empty.html" . }}{{ end }}
+{{ end }}

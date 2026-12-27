@@ -1,0 +1,26 @@
+{{ define "main" }}
+<article class="post">
+  <header class="post-header has-pic">
+    <div>
+    {{ if or .Params.venue .Params.citations }}{{ partial "meta.html" . }}{{ end }}
+    <h1>{{ .Title }}</h1>
+    {{ with .Description }}<p class="lede">{{ . }}</p>{{ end }}
+    {{ with .Params.authors }}<p class="authors">By {{ delimit . ", " }}{{ if not $.Date.IsZero }}, <time datetime="{{ $.Date.Format "2006-01-02" }}">{{ $.Date.Format "2006" }}</time>{{ end }}</p>{{ end }}
+    {{ if or .Params.links .Params.doi }}
+    <p class="actions">
+      {{ range .Params.links }}<a href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .label }}</a>{{ end }}
+      {{ with .Params.doi }}<a href="https://doi.org/{{ . }}" target="_blank" rel="noopener noreferrer">DOI</a>{{ end }}
+    </p>
+    {{ end }}
+    </div>
+    <div class="pic">{{ partial "picture.html" (dict "page" .) }}</div>
+    {{ partial "tags.html" . }}
+  </header>
+  {{ if ne .Params.share false }}{{ partial "share-rail.html" . }}{{ end }}
+  {{ partial "toc.html" . }}
+  <div class="prose">{{ .Content }}</div>
+  <footer class="post-footer">
+    <p><a href="{{ "projects/" | relLangURL }}">Back to all work</a></p>
+  </footer>
+</article>
+{{ end }}

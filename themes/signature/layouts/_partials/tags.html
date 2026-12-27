@@ -1,0 +1,1 @@
+{{ with .GetTerms "tags" }}<ul class="tags" aria-label="Tags">{{ range . }}<li><a href="{{ .RelPermalink }}">{{ partial "tag-name.html" .Data.Term }}</a></li>{{ end }}</ul>{{ end }}

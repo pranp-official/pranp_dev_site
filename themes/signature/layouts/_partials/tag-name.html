@@ -1,0 +1,4 @@
+{{- /* A readable name for a tag: "computer-vision" becomes "Computer vision". Context: the tag. Add names that need special capitals here. */ -}}
+{{- $special := dict "ai" "AI" "iam" "IAM" "oauth" "OAuth" "nlp" "NLP" "bert" "BERT" "cnn" "CNN" "hci" "HCI" "wpf" "WPF" "osint" "OSINT" "c2" "C2" "csharp" "C#" "openpose" "OpenPose" -}}
+{{- $key := lower . -}}
+{{- return (index $special $key | default (humanize (replace $key "-" " "))) -}}

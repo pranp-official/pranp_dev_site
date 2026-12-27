@@ -1,0 +1,25 @@
+{{ define "main" }}
+<header class="page-header">
+  <h1>{{ .Title }}</h1>
+  {{ with .Content }}<div class="lede">{{ . }}</div>{{ end }}
+</header>
+
+<aside class="lead wide has-pic" aria-label="Enterprise experience">
+  <div>
+  <h2>Enterprise systems at Oracle Cloud</h2>
+  <p class="lede">Most of my code from the last five years was built for internal enterprise systems at <strong>Oracle Cloud Infrastructure (OCI)</strong> and is proprietary. For architecture highlights (federation, authorization, and replication scaling), see my industry summary.</p>
+  <p><a href="{{ site.Params.oci_link | default "/about/#what-i-bring-industry-experience" | relURL }}">Read OCI experience</a></p>
+  </div>
+  <div class="pic">{{ partialCached "art.html" "cloud" "cloud" }}</div>
+</aside>
+
+{{ range slice (dict "key" "research" "title" "Research & publications") (dict "key" "engineering" "title" "Systems & security engineering") }}
+  {{ $title := .title }}
+  {{ with where $.Pages.ByWeight "Params.category" .key }}
+  <section class="block">
+    <h2>{{ $title }}</h2>
+    <ul class="cards">{{ range . }}{{ partial "card.html" . }}{{ end }}</ul>
+  </section>
+  {{ end }}
+{{ end }}
+{{ end }}

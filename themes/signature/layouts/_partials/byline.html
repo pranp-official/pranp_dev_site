@@ -1,0 +1,9 @@
+{{- /* Author line on blog posts and notes. Context: a page */ -}}
+{{- $a := site.Params.author -}}
+{{- if reflect.IsMap .Params.author }}{{ $a = merge $a .Params.author }}{{ else if .Params.author }}{{ $a = dict "name" .Params.author }}{{ end -}}
+{{- if ne .Params.author false -}}
+<div class="byline">
+  {{ with $a.image }}{{ partial "avatar.html" (dict "src" . "alt" "" "size" 48 "class" "byline-avatar") }}{{ end }}
+  <p><a href="{{ $a.url | default "/" | relURL }}">{{ $a.name }}</a>{{ with $a.title }}<span>{{ . }}</span>{{ end }}</p>
+</div>
+{{- end -}}

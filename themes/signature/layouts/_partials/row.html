@@ -1,0 +1,8 @@
+{{- /* One entry in a short list, with a small picture beside it. Context: a page */ -}}
+<li>
+  <a class="pic" href="{{ .RelPermalink }}" tabindex="-1" aria-hidden="true">{{ partial "picture.html" (dict "page" . "size" "small") }}</a>
+  <div>
+    <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+    {{ partial "meta.html" . }}
+  </div>
+</li>

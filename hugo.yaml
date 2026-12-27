@@ -1,7 +1,7 @@
 baseURL: "https://www.pranp.dev/"
 locale: en-us
 title: "Pranav"
-theme: hearth
+theme: signature
 
 taxonomies:
   category: categories

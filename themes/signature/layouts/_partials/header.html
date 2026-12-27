@@ -1,0 +1,14 @@
+<header class="site-header">
+  <a class="brand" href="{{ "/" | relLangURL }}" aria-label="{{ site.Title }}, home">{{ site.Title }}</a>
+  <nav aria-label="Primary">
+    <ul>
+      {{ range site.Menus.main }}
+      <li><a href="{{ .URL }}" {{ if or ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) (and .Page (eq $.Page .Page)) (and .Page (eq $.Section .Page.Section) (ne $.Section "")) }}aria-current="page"{{ end }}>{{ .Name }}</a></li>
+      {{ end }}
+    </ul>
+  </nav>
+  <div class="tools">
+    <a class="tool" href="{{ "search/" | relLangURL }}" aria-label="Search" title="Search">{{ partial "icon.html" "search" }}</a>
+    {{ partial "theme-toggle.html" . }}
+  </div>
+</header>
